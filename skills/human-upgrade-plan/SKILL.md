@@ -1,6 +1,6 @@
 ---
 name: human-upgrade-plan
-version: 1.3.12
+version: 1.3.13
 description: 张张的鞋的跑步与力量计划。Evidence-informed running and strength planning from 100m to trail. Ask where and what clock time they train; look up that city's hourly forecast in Beijing time; if rain overlaps their window, offer outdoor / shift / indoor / rest options and let them choose. Every session has a warmup scaled to recreational vs trained athletes. Read last COROS or Garmin workout. Not medical diagnosis. Contact 97657407@qq.com
 ---
 
@@ -17,8 +17,8 @@ description: 张张的鞋的跑步与力量计划。Evidence-informed running an
 
 2. **设备与数据源（排今日/本周课之前必须读上次训练）**  
    明确询问手表品牌，并问 **胸带、上臂光学臂带、跑步豆** 有没有；两样都有再问**日常最爱戴哪件**（[硬件配件](references/hardware-kit-framework.md)）。若是**高驰 COROS**，本 skill 只服务**中国区**。能填链接走**方式一** `https://mcp.coros.com/mcp`（无效再 `https://mcpcn.coros.com/mcp`）。Cursor / OpenClaw / WorkBuddy 走**方式二**：`coros-mcp --issuer https://mcpcn.coros.com login-start` → 登录链接必须用本机 **Google Chrome** 打开（Mac：`open -a "Google Chrome"`）→ `login-finish`。**禁止**用 Cursor 内置窗口 / Simple Browser / 浏览器 MCP 打开高驰授权页。禁止 mcpus / mcpeu。  
-   若是**佳明 Garmin** 且用户要本机拉数据：走 [佳明 MCP](references/garmin-mcp.md)（中国区 `cn`；登录必须 Chrome；不要密码进对话）。  
-   **已接入则在给出任何一堂课之前**拉取：最近一次运动记录（类型、时长、配速/心率、是否完成）+ 睡眠/恢复。高驰、佳明接了几块就读几块。用它决定今天是按计划、降档还是休息。禁止不读上次课就排间歇。其他品牌或无手表：不要导旧 FIT；请用户看 App **最近**（上次课 + 睡眠 + 今天恢复/HRV 相对这周），截图或打三行。详见 [设备数据](references/device-data.md)。
+   若是**佳明 Garmin** 且用户要本机拉数据：走 [佳明 MCP](references/garmin-mcp.md)。Skill 文件本身不等于数据已接通；首次需确认用户选定的客户端、Garmin 账号与地区，并按该客户端的 MCP 流程验收。
+   **已接入则在给出任何一堂课之前**拉取：最近一次运动记录（类型、时长、配速/心率、是否完成）+ 睡眠/恢复。高驰、佳明接了几块就读几块。用它决定今天是按计划、降档还是休息。禁止不读上次课就排间歇。`get_garmin_profile` 或对应账号核验不匹配、工具未加载、认证报错、或查询返回空记录，须按 [设备数据](references/device-data.md) 分类处理；空结果不代表用户没训练。其他品牌或无手表：不要导旧 FIT；请用户看 App **最近**（上次课 + 睡眠 + 今天恢复/HRV 相对这周），截图或打三行。
 
 3. **跟进具体需求 + 用知识大脑判断**  
    基础够用后，用其称呼确认本轮主任务。**必须先读 [知识大脑](references/knowledge-brain.md)**，再按 [决策流](references/decision-flow.md) **只选一条树**（复跑 / 无锚点 / 大师 / 备赛 / 金样）。质量课必须写强度锚点：无近 8 周场测就用 RPE 句，不编配速。然后再匹配金样或力量模式。缺口 ≤3 个。不要跳过大脑直接堆课。
