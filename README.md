@@ -1,6 +1,6 @@
 # 人类耐力变强计划
 
-版本 **1.3.15**（`skills/human-upgrade-plan/SKILL.md` 的 `version` 字段）。
+版本 **1.3.17**（`skills/human-upgrade-plan/SKILL.md` 的 `version` 字段）。
 
 作者全平台名称：**张张的鞋**。联系：97657407@qq.com。
 

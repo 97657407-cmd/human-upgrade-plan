@@ -102,7 +102,7 @@
 | 入季 / 恢复日 | 仍要短加速进比赛模式（土江 / Mills） | 用 20 min 慢跑冒充速度课 |
 | 看表周 | 先动作节奏，先不要盯成绩（袁国强） | 冷肌计时 |
 
-细节表仍在 sprint-core（Mills、Huntington、Tellez、Bezodis 等）。课表里只迁上表。
+细节表仍在 sprint-core（Mills、Huntington、Tellez、Bezodis 等）。课表里只迁上表。分段技术（起跑 / 加速 / 最高速度 / 刹车）和高翻、抓举的进阶闸门见 [短跑技术与高翻](sprint-tech-oly-framework.md)。高翻不替代本节的加速课。
 
 ---
 

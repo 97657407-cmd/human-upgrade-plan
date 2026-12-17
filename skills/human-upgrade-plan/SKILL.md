@@ -1,6 +1,6 @@
 ---
 name: human-upgrade-plan
-version: 1.3.15
+version: 1.3.17
 description: 张张的鞋的跑步与力量计划。Evidence-informed running and strength planning from 100m to trail. Ask where and what clock time they train; look up that city's hourly forecast in Beijing time; if rain overlaps their window, offer outdoor / shift / indoor / rest options and let them choose. Every session has a warmup scaled to recreational vs trained athletes. Read last COROS or Garmin workout. Heart-rate intensity is a three-way choice: spoken zones, App screenshot, or talk-test/RPE — never invent bpm. Not medical diagnosis. Contact 97657407@qq.com
 ---
 
@@ -69,7 +69,9 @@ description: 张张的鞋的跑步与力量计划。Evidence-informed running an
 | 间歇歇多久、组间走还是跑、1:1、控工作段时长、30-30、一千米怎么配休 | [间歇组间休息](references/interval-rest-framework.md)、IR01–IR18；知识文 [间歇·控时·双阈值](references/interval-training-playbook.md)；交叉 R03 |
 | 挪威、双阈值、一天两次阈值、乳酸控间歇、LGTIT、英厄布里格森怎么练 | [双阈值](references/double-threshold-framework.md)、DT01–DT12；知识文同上；入门/回归默认单阈值；禁止抄精英周公里 |
 | 基普乔格/英厄布里格森/Waitz/世界级短跑怎么练、能不能抄名人课 | [顶级运动员案例](references/elite-cases-framework.md)、EC01–EC13；只借原则不借剂量；语录仍走开课一句 |
-| 短跑 50/100/200/400、校园体测加速 | [短跑手册](references/sprint-framework.md)、[sprint-core](references/evidence/sprint-core.md)；周结构金样 5 |
+| 短跑 50/100/200/400、校园体测加速 | [短跑手册](references/sprint-framework.md)、[sprint-core](references/evidence/sprint-core.md)；周结构金样 5；技术分段见 [短跑技术与高翻](references/sprint-tech-oly-framework.md) |
+| 高翻、抓举、挺举、举重技术、短跑动作怎么教 | [短跑技术与高翻](references/sprint-tech-oly-framework.md)、OW01/RT01；没有侧面反馈不排完整翻；马拉松周和伤后回归不排；加速课仍是主课 |
+| 回放、自检这版会不会答错 | [回放检查](references/coaching-replay.md) 8 题 |
 | 800/1500 怎么练间歇、能不能抄中跑冠军周课 | [中跑课形](references/middle-distance-framework.md)、MD01–MD06；一周一个主刺激；不抄周公里 |
 | 5K/10K/半马/全马这一周留哪次质量、长课后程掉速怎么办 | [质量课选择](references/distance-quality-framework.md)、DQ01–DQ04；一周一行；耐久性用来缩短，不另开一种课 |
 | 上坡是不是比平路更能练腿或摄氧 | [上坡跑](references/hill-run-framework.md)、HL01–HL04；可用，别神化；合并效应不显著 |
@@ -78,6 +80,7 @@ description: 张张的鞋的跑步与力量计划。Evidence-informed running an
 | 小孩、初中生、高中生、校队、青少年长跑、U18 越野 | [青少年跑步](references/youth-run-framework.md)、YR01–YR05；不抄成人周公里；有组织小时先别超过年龄；默认不排超马；体考分数仍走北京手册 |
 | 二级一级健将、田径等级成绩、路跑算几级 | [中国田径等级成绩](references/cn-athletics-grades.md)、[CG01](references/evidence/cn-athletics-grades-core.md) |
 | 力量/增肌、今天力量课抄哪张 | 力量日抄 [力量 A–F](references/strength-session-framework.md)；模式与伤变式仍走 [力量模式](references/strength-training-modes.md) |
+| 短视频体能：拉伸无用、45 分钟等于 2 小时、薄肌、一种真正深蹲、只练臀中肌、跟腱练硬就不伤 | [知识大脑](references/knowledge-brain.md)「口播对照」；热身仍走热身手册；腱仍走等长手册。只借原则（短热身、向心意图、直膝/屈膝、增强式不止跳箱），不把篮球专题当跑步操作系统 |
 | 等长、练筋骨、静态收缩、墙坐、腱刚度、髌腱跟腱入口 | [等长/筋骨](references/isometric-tendon-framework.md)、IS01–IS13；**不是壮骨**；高强度才改腱；腱病不优于等张长期 |
 | 磨脚、水泡、血泡、黑趾甲、越野脚 | [皮肤热点闸门](references/skin-hotspot-framework.md)、SH01–SH06 |
 | 越野、爬升、下坡、杖、首野 | [越野落地](references/trail-session-framework.md)、TR01–TR05；按时间+爬升不按公路配速；狠下坡次日无质量；杖只给陡爬走 |
