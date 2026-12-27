@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "kind": "endurance-board-week-summary",
+  "mode": "demo",
+  "timezone": "Asia/Shanghai",
+  "start": "2026-10-12",
+  "end": "2026-10-18",
+  "as_of": "2026-10-16",
+  "fields": [
+    "training"
+  ],
+  "totals": {
+    "planned_count": 6,
+    "completed_count": 3,
+    "partial_count": 1,
+    "cancelled_count": 0,
+    "unconfirmed_count": 0,
+    "pending_count": 1,
+    "scheduled_count": 1,
+    "completion_pct": 50,
+    "due_total": 4,
+    "due_completed": 3,
+    "planned_minutes": 250,
+    "actual_minutes": 139,
+    "actual_sessions": 4,
+    "actual_km": 5.0,
+    "strength_sessions": 3,
+    "extra_count": 0
+  },
+  "data_quality": {
+    "unconfirmed_count": 0,
+    "has_actual": true,
+    "is_current_week": true
+  },
+  "sessions": [
+    {
+      "plan_id": "demo-20261012-upper",
+      "date": "2026-10-12",
+      "time": "18:30",
+      "title": "上肢力量",
+      "type": "strength",
+      "minutes": 50,
+      "status": "completed",
+      "actual_minutes": 48,
+      "actual_km": null,
+      "reason": null,
+      "revision": 1
+    },
+    {
+      "plan_id": "demo-20261013-easy-run-1",
+      "date": "2026-10-13",
+      "time": "07:20",
+      "title": "轻松跑",
+      "type": "run",
+      "minutes": 35,
+      "status": "completed",
+      "actual_minutes": 35,
+      "actual_km": 5.0,
+      "reason": null,
+      "revision": 1
+    },
+    {
+      "plan_id": "demo-20261014-lower",
+      "date": "2026-10-14",
+      "time": "18:30",
+      "title": "下肢力量",
+      "type": "strength",
+      "minutes": 50,
+      "status": "partial",
+      "actual_minutes": 32,
+      "actual_km": null,
+      "reason": "time",
+      "revision": 1
+    },
+    {
+      "plan_id": "demo-20261015-rest-1",
+      "date": "2026-10-15",
+      "time": null,
+      "title": "休息",
+      "type": "rest",
+      "minutes": 0,
+      "status": "rest",
+      "actual_minutes": null,
+      "actual_km": null,
+      "reason": null,
+      "revision": 1
+    },
+    {
+      "plan_id": "example-strength-a",
+      "date": "2026-10-16",
+      "time": "18:00",
+      "title": "虚构力量体验课",
+      "type": "strength",
+      "minutes": 30,
+      "status": "completed",
+      "actual_minutes": 24,
+      "actual_km": null,
+      "reason": null,
+      "revision": 1
+    },
+    {
+      "plan_id": "demo-20261016-push-pull",
+      "date": "2026-10-16",
+      "time": "18:30",
+      "title": "上肢推拉",
+      "type": "strength",
+      "minutes": 45,
+      "status": "pending",
+      "actual_minutes": null,
+      "actual_km": null,
+      "reason": null,
+      "revision": 1
+    },
+    {
+      "plan_id": "demo-20261017-easy-run-2",
+      "date": "2026-10-17",
+      "time": "08:00",
+      "title": "轻松跑",
+      "type": "run",
+      "minutes": 40,
+      "status": "scheduled",
+      "actual_minutes": null,
+      "actual_km": null,
+      "reason": null,
+      "revision": 1
+    },
+    {
+      "plan_id": "demo-20261018-rest-2",
+      "date": "2026-10-18",
+      "time": null,
+      "title": "休息",
+      "type": "rest",
+      "minutes": 0,
+      "status": "rest",
+      "actual_minutes": null,
+      "actual_km": null,
+      "reason": null,
+      "revision": 1
+    }
+  ],
+  "activities": [
+    {
+      "plan_id": "demo-20261012-upper",
+      "plan_revision": 1,
+      "date": "2026-10-12",
+      "status": "completed",
+      "training_type": "strength",
+      "minutes": 48,
+      "distance_km": null,
+      "rpe": 6.0,
+      "warm_feedback": "just_right",
+      "reason": null
+    },
+    {
+      "plan_id": "demo-20261013-easy-run-1",
+      "plan_revision": 1,
+      "date": "2026-10-13",
+      "status": "completed",
+      "training_type": "run",
+      "minutes": 35,
+      "distance_km": 5.0,
+      "rpe": 3.0,
+      "warm_feedback": "just_right",
+      "reason": null
+    },
+    {
+      "plan_id": "demo-20261014-lower",
+      "plan_revision": 1,
+      "date": "2026-10-14",
+      "status": "partial",
+      "training_type": "strength",
+      "minutes": 32,
+      "distance_km": null,
+      "rpe": 6.0,
+      "warm_feedback": "just_right",
+      "reason": "time"
+    },
+    {
+      "plan_id": "example-strength-a",
+      "plan_revision": 1,
+      "date": "2026-10-16",
+      "status": "completed",
+      "training_type": "strength",
+      "minutes": 24,
+      "distance_km": null,
+      "rpe": 5.0,
+      "warm_feedback": null,
+      "reason": null
+    }
+  ]
+}

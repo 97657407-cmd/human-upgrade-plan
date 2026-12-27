@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "endurance-board-plan",
+  "mode": "demo",
+  "timezone": "Asia/Shanghai",
+  "plans": [
+    {
+      "id": "example-strength-a",
+      "revision": 1,
+      "date": "2026-10-16",
+      "time": "18:00",
+      "type": "strength",
+      "title": "虚构力量体验课",
+      "purpose": "体验文件交换",
+      "minutes": 30,
+      "blocks": [
+        {
+          "part": "warmup",
+          "minutes": 5,
+          "notes": "轻松活动",
+          "exercises": []
+        },
+        {
+          "part": "main",
+          "minutes": 20,
+          "notes": "以动作质量为先",
+          "exercises": [
+            {
+              "name": "哑铃划船",
+              "sets": 3,
+              "reps": 10,
+              "kg": null,
+              "load_mode": "per_side",
+              "rir": 3,
+              "rest_sec": 90
+            }
+          ]
+        },
+        {
+          "part": "cooldown",
+          "minutes": 5,
+          "notes": "轻松放松",
+          "exercises": []
+        }
+      ]
+    }
+  ]
+}

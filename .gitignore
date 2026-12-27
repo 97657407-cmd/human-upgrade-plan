@@ -7,3 +7,13 @@ local-data/
 skills/human-upgrade-plan/references/evidence/_fulltext/
 skills/human-upgrade-plan/references/evidence/_pubmed*.json
 
+
+# Local board records and secrets must never enter this repository.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*

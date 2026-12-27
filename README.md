@@ -1,6 +1,6 @@
 # 人类耐力变强计划
 
-版本 **1.3.20**（`skills/human-upgrade-plan/SKILL.md` 的 `version` 字段）。
+版本 **1.4.0**（`skills/human-upgrade-plan/SKILL.md` 的 `version` 字段）。
 
 公共技能，给其他人直接用。仓库里不放作者姓名、邮箱、电话或账号。每个人的训练档案留在自己的私人目录。
 
@@ -15,6 +15,10 @@
 > 使用人类耐力变强计划。先问我怎么称呼，再了解我是学生还是上班、运动史、场地（能不能力量）、目标、伤病和手表。心率三选一：我说区间、发 App 截图、或按体感。然后给我一周课表。
 
 训练建议应包含：可执行课表、为什么这么设计、科学原理、相关文献及外推边界。更新训练时提供实际完成内容、主观强度、症状、睡眠与可用时间；高驰 / 佳明用户可先接入对应 MCP 再让助手读取近期数据；其他手表用 App 最近记录截图或口述三行。
+
+### 本地训练看板（第二阶段）
+
+公共 Skill 内附 [本地训练看板 1.1.0](skills/human-upgrade-plan/tools/endurance-board/README.md)，Windows 用户可双击其目录中的 start.cmd 启动。使用 Skill → 生成计划 JSON → 看板预览确认 → 手动训练反馈 → 导出最小化周摘要 → Skill 复盘。数据仅保存在本人本机。协议及虚构示例见 [本地计划交换](skills/human-upgrade-plan/references/local-board-exchange.md)。
 
 ### 公共包与私人档案
 

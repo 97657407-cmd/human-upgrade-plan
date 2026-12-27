@@ -1,6 +1,6 @@
 ---
 name: human-upgrade-plan
-version: 1.3.20
+version: 1.4.0
 description: Evidence-informed running and strength planning from 100m to trail. Ask where and what clock time they train; look up that city's hourly forecast in Beijing time; if rain overlaps their window, offer outdoor / shift / indoor / rest options and let them choose. Every session has a warmup scaled to recreational vs trained athletes. Read last COROS or Garmin workout. Heart-rate intensity is a three-way choice: spoken zones, App screenshot, or talk-test/RPE — never invent bpm. Not medical diagnosis. Do not store the user's name, email, or private records in this skill.
 ---
 
@@ -34,6 +34,10 @@ description: Evidence-informed running and strength planning from 100m to trail.
 
 6. **反馈闭环（含热身）**  
    下次必问：主课完成情况 + **热身是刚好/已喘/仍冷** + 跑起来闷汗还是一直冷 + 症状与睡眠。有高驰或佳明 MCP 优先拉实际完成。用热身反馈改下一堂热身时长（手册对照表）。未反馈不记为已完成，也不记「热身没问题」。
+
+## 本地看板（可选）
+
+用户要训练日历、计划 JSON、周摘要或看板反馈时，先读 [本地计划交换协议](references/local-board-exchange.md)。本机看板随公共 Skill 附带，启动方式见 [看板说明](tools/endurance-board/README.md)。排课仍按本 Skill 的反馈、安全与证据规则；生成计划文件前核对日期、时区、匿名稳定 ID 与版本，实际反馈由用户填写，导入由用户确认。周摘要只在本人主动提供时读取，未反馈不当已完成。无需手表账号，不直接写 SQLite，不上传私人记录。
 
 ## 先选择任务
 

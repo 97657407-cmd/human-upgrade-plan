@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b3d30">
+  <meta name="description" content="人类耐力变强计划 · 本地优先的个人训练看板">
+  <title>耐力训练看板 · 人类耐力变强计划</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand" aria-label="人类耐力变强计划">
+        <svg class="brand-mark" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="13" fill="#103c30"></rect>
+          <path d="M6 29 17 12h5L12 29zm9 0 11-17h5L21 29zm9 0 8-12 4 12z" fill="#d1ff67"></path>
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-name">人类耐力变强计划</span>
+          <span class="brand-sub">ENDURANCE / LOG</span>
+        </div>
+      </div>
+      <nav id="nav" class="main-nav" aria-label="主导航"></nav>
+      <div class="header-actions">
+        <span id="mode-pill" class="pill mode-pill">个人记录</span>
+        <button class="btn btn-soft" type="button" data-action="open-data">数据管理</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page" tabindex="-1" aria-busy="true">
+    <div class="loading-card" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <div><strong>正在打开本地训练看板…</strong><p>读取本机 SQLite 中的记录</p></div>
+    </div>
+  </main>
+
+  <footer class="wrap site-footer">
+    <div class="footer-line">
+      <span id="source-status">本地 SQLite · 未连接手表</span>
+      <span>个人训练记录 · 不提供医学诊断</span>
+    </div>
+  </footer>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+
+  <noscript>
+    <div class="noscript">此看板需要启用 JavaScript 才能填写和保存本地记录。</div>
+  </noscript>
+  <script src="/app.js" defer></script>
+</body>
+</html>
