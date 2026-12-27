@@ -73,6 +73,7 @@ ALLOWED_RELATIVE = {
     "skills/human-upgrade-plan/references/wiki-maintenance.md",
     "skills/human-upgrade-plan/references/youth-run-framework.md",
     "skills/human-upgrade-plan/scripts/check_public.py",
+    "skills/human-upgrade-plan/scripts/garmin_personal_read.py",
 }
 
 # Evidence cards grow over time; allow any markdown under references/evidence/.
@@ -84,9 +85,6 @@ BLANK_TEMPLATES = {
     "skills/human-upgrade-plan/assets/profile-template.md",
     "skills/human-upgrade-plan/assets/training-log-template.md",
 }
-
-# Author asked to publish this contact. Other emails and phone numbers stay blocked.
-PUBLIC_CONTACT = "97657407@qq.com"
 
 DEFAULT_DENY_PATTERNS = [
     re.compile(r"/Users/[^\s)'\"`]+"),
@@ -206,7 +204,7 @@ def check_deny_terms(root: Path, files: list[Path], extra_terms: list[str]) -> l
         for pattern in patterns:
             for match in pattern.finditer(text):
                 snippet = match.group(0)
-                if snippet.startswith(("https://", "http://")) or snippet == PUBLIC_CONTACT:
+                if snippet.startswith(("https://", "http://")):
                     continue
                 errors.append(f"deny match in {rel}: {snippet}")
     return errors
