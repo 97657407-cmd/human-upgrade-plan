@@ -3,8 +3,8 @@
 ## 能力边界
 
 - `SKILL.md` 是训练判断说明，不会自动连接 Garmin。只有当前 AI 客户端实际加载了 Garmin MCP 工具，并成功读取所选账号，才算接通。
-- 本参考涉及的 `dsh-plugin-garmin-connect` 是社区维护软件包，不是 Garmin 官方软件。Garmin Connect App/网页能显示数据，不代表 AI 客户端能读取。
-- 当前路径是本机 stdio MCP：授权流程和会话文件留在运行该 MCP 的同一台可信电脑上。手机端可用于 Garmin Connect 同步或查看数据，但不能代替本机 MCP 配置和授权。
+- 当前路径有两条，不要混用。读自己的活动、睡眠、心率：中国区用官方 Personal API，手机浏览器就能建 Key。写课表、改日历、下 FIT：仍用本机 `dsh-plugin-garmin-connect` MCP，Personal API 做不到这些写操作。
+- 本参考涉及的 `dsh-plugin-garmin-connect` 是社区维护软件包，不是 Garmin 官方软件。Garmin Connect App/网页能显示数据，不代表 AI 客户端已经读到。
 
 ## 接入前：先确认账号与授权
 
@@ -93,3 +93,53 @@ npm pack dsh-plugin-garmin-connect --ignore-scripts
 4. 下载 FIT：用户明确要某次活动；先核 `activityId`；需已设 `GARMIN_FIT_DOWNLOAD_DIR`；不覆盖已有文件。不要把 FIT 二进制塞进对话。
 
 课表怎么练仍由本 Skill 排。不要用跑步壳冒充力量。
+
+## 手机建 Key（中国区官方 Personal API）
+
+电脑打开密钥页若出现 429，改用手机浏览器、手机网络。登录后落到「个人 API 令牌」设置页。国际区账号不要用中国区 Key，反过来也不行。
+
+手机打开（未登录会先到佳明登录，登录后进入密钥页）：
+
+```text
+https://sso.garmin.cn/portal/sso/zh-CN/sign-in?clientId=GarminConnect&service=https://connect.garmin.cn/app/settings/personalApiToken
+```
+
+已经登录时直接开：
+
+```text
+https://connect.garmin.cn/app/settings/personalApiToken
+```
+
+用户自己点创建，有效期最长一年。完整 Key 只显示一次。助手不代填密码、不代点创建、不把 Key 写进对话、截图、Skill 或 GitHub。
+
+本机只留这一处，Windows 路径：
+
+```text
+%USERPROFILE%\.config\garmin\connect-personal-api-key
+```
+
+文件里只有 Key 一行。也可用环境变量 `GARMIN_PERSONAL_API_KEY`，二者都有时以环境变量为准。
+
+排课前若用户已保存 Key，用本仓库脚本换令牌并读最近活动与睡眠。脚本只打印条数、时间和是否成功，不打印 Key 或令牌：
+
+```text
+python skills/human-upgrade-plan/scripts/garmin_personal_read.py
+```
+
+换令牌的地址固定为中国区：
+
+```text
+POST https://personal.connectapi.garmin.cn/personalapitoken-service/personal-api/personal-api-key/token
+Authorization: ApiKey <本机 Key>
+```
+
+返回的 access token 最长 24 小时，没有 refresh token，过期再用 Key 换一次。读数用 `Authorization: Bearer <token>`，主机仍是 `personal.connectapi.garmin.cn`。脚本当前读取（路径与 Garmin 官方 Python 客户端一致）：
+
+- 最近活动：`/activitylist-service/activities/search/activities`
+- 近 7 天睡眠摘要：`/sleep-service/sleep/dailySleepSummariesByDate`
+- 心率区间：`/biometric-service/heartRateZones/v2`
+
+区间接口返回了数字，才把 bpm 写进私人档案。没返回、404 或空，仍走口述 / 截图 / 体感三选一，不编区间。某一条返回 404 或空列表，就停在这一条，改口说这次没读到，不要改路径重试，也不要当成用户没训练。佳明给出的 VO2max、准备度、预测成绩仍是厂商估算，不写成实测。
+
+不用了：在同一设置页删除 Key，并删掉本机那一行文件。
+
