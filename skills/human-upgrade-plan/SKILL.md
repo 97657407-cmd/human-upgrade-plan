@@ -1,6 +1,6 @@
 ---
 name: human-upgrade-plan
-version: 1.3.18
+version: 1.3.19
 description: 张张的鞋的跑步与力量计划。Evidence-informed running and strength planning from 100m to trail. Ask where and what clock time they train; look up that city's hourly forecast in Beijing time; if rain overlaps their window, offer outdoor / shift / indoor / rest options and let them choose. Every session has a warmup scaled to recreational vs trained athletes. Read last COROS or Garmin workout. Heart-rate intensity is a three-way choice: spoken zones, App screenshot, or talk-test/RPE — never invent bpm. Not medical diagnosis. Contact 97657407@qq.com
 ---
 
@@ -17,7 +17,7 @@ description: 张张的鞋的跑步与力量计划。Evidence-informed running an
 
 2. **设备与数据源（排今日/本周课之前必须读上次训练）**  
    明确询问手表品牌，并问 **胸带、上臂光学臂带、跑步豆** 有没有；两样都有再问**日常最爱戴哪件**（[硬件配件](references/hardware-kit-framework.md)）。若是**高驰 COROS**，本 skill 只服务**中国区**。能填链接走**方式一** `https://mcp.coros.com/mcp`（无效再 `https://mcpcn.coros.com/mcp`）。Cursor / OpenClaw / WorkBuddy 走**方式二**：`coros-mcp --issuer https://mcpcn.coros.com login-start` → 登录链接必须用本机 **Google Chrome** 打开（Mac：`open -a "Google Chrome"`）→ `login-finish`。**禁止**用 Cursor 内置窗口 / Simple Browser / 浏览器 MCP 打开高驰授权页。禁止 mcpus / mcpeu。  
-   若是**佳明 Garmin** 且用户要本机拉数据：中国区优先走官方 Personal API。手机浏览器也能建 Key，电脑网页若报 429 就改用手机网络打开同一页。Key 只留在本机文件，助手读文件换 24 小时令牌再读活动与睡眠，步骤见 [佳明 MCP](references/garmin-mcp.md)「手机建 Key」。写课表、改日历仍走该文件里的本机 MCP，Personal API 只读。Skill 文件本身不等于数据已接通。
+   若是**佳明 Garmin** 且用户要本机拉数据：中国区优先走官方 Personal API。手机浏览器建 Key，有效期选一年，这一年就是登录态，电脑网页若报 429 就改用手机网络打开同一页。Key 只留在本机文件。当天令牌过期由脚本用这把 Key 换新，不用再登录。步骤见 [佳明 MCP](references/garmin-mcp.md)「手机建 Key」。写课表、改日历仍走该文件里的本机 MCP，Personal API 只读。Skill 文件本身不等于数据已接通。
    **已接入则在给出任何一堂课之前**拉取：最近一次运动记录（类型、时长、配速/心率、是否完成）+ 睡眠/恢复。高驰、佳明接了几块就读几块。用它决定今天是按计划、降档还是休息。禁止不读上次课就排间歇。`get_garmin_profile` 或对应账号核验不匹配、工具未加载、认证报错、或查询返回空记录，须按 [设备数据](references/device-data.md) 分类处理；空结果不代表用户没训练。**MCP 读不到心率区间表。** 有表用户在建档/第一次排跑课时**必须原句给出三选一**（抄 [设备数据](references/device-data.md)「心率强度三选一」）：口述最大心率+二区、发 App 区间截图、或按体感（能说话 / RPE）。收到截图就读图里的数字，写入其私人档案后再写 bpm；没给数字就只写体感，禁止臆造「二区 120–140」，禁止据此反复喊「降心率」。其他品牌或无手表：不要导旧 FIT；请用户看 App **最近**（上次课 + 睡眠 + 今天恢复/HRV 相对这周），截图或打三行。
 
 3. **跟进具体需求 + 用知识大脑判断**  

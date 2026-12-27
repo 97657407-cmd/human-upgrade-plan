@@ -110,30 +110,30 @@ https://sso.garmin.cn/portal/sso/zh-CN/sign-in?clientId=GarminConnect&service=ht
 https://connect.garmin.cn/app/settings/personalApiToken
 ```
 
-用户自己点创建，有效期最长一年。完整 Key 只显示一次。助手不代填密码、不代点创建、不把 Key 写进对话、截图、Skill 或 GitHub。
+用户自己点创建。有效期四档里选 **1 年**，这是佳明给个人 Key 的最长一档。这一年不用再打开登录页。完整 Key 只显示一次。助手不代填密码、不代点创建、不把 Key 写进对话、截图、Skill 或 GitHub。
 
-本机只留这一处，Windows 路径：
+长期登录态就是本机这一行 Key，Windows 路径：
 
 ```text
 %USERPROFILE%\.config\garmin\connect-personal-api-key
 ```
 
-文件里只有 Key 一行。也可用环境变量 `GARMIN_PERSONAL_API_KEY`，二者都有时以环境变量为准。
+文件里只有 Key 一行。也可用环境变量 `GARMIN_PERSONAL_API_KEY`，二者都有时以环境变量为准。Key 还在，就视为已登录。
 
-排课前若用户已保存 Key，用本仓库脚本换令牌并读最近活动与睡眠。脚本只打印条数、时间和是否成功，不打印 Key 或令牌：
+排课前若这把一年 Key 已在，直接跑脚本读最近活动、睡眠和心率区间。脚本只打印条数和是否成功，不打印 Key 或令牌：
 
 ```text
 python skills/human-upgrade-plan/scripts/garmin_personal_read.py
 ```
 
-换令牌的地址固定为中国区：
+佳明每次发出的 access token 最长 24 小时，且没有 refresh token。脚本把令牌缓存在同一目录的 `connect-personal-api-bearer-token.json`。剩余不足 1 小时，或读数返回 401，就用这一年的 Key 再换一次，用户不用重新登录。换令牌的地址固定为中国区：
 
 ```text
 POST https://personal.connectapi.garmin.cn/personalapitoken-service/personal-api/personal-api-key/token
 Authorization: ApiKey <本机 Key>
 ```
 
-返回的 access token 最长 24 小时，没有 refresh token，过期再用 Key 换一次。读数用 `Authorization: Bearer <token>`，主机仍是 `personal.connectapi.garmin.cn`。脚本当前读取（路径与 Garmin 官方 Python 客户端一致）：
+读数用 `Authorization: Bearer <token>`，主机仍是 `personal.connectapi.garmin.cn`。Key 到期、被删，或换令牌不再返回 200，才需要重新进设置页建一把新的一年 Key。脚本当前读取（路径与 Garmin 官方 Python 客户端一致）：
 
 - 最近活动：`/activitylist-service/activities/search/activities`
 - 近 7 天睡眠摘要：`/sleep-service/sleep/dailySleepSummariesByDate`
